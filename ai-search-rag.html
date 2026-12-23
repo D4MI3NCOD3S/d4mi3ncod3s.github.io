@@ -35,6 +35,15 @@
   </div>
   <nav class="subnav" aria-label="이 페이지"><a href="#problem">Problem</a><a href="#before-after">Before / After</a><a href="#architecture">Architecture</a><a href="#evaluation">Evaluation</a><a href="#decisions">Trade-off</a><a href="#contribution">Contribution · Metrics</a><a href="#related">Related</a></nav>
 
+  <section class="case-brief" aria-label="핵심 성과">
+    <h2>핵심 성과</h2>
+    <ul>
+      <li><b>검색 대기</b><span>결과 화면 표시까지 24.1초에서 약 8초로 단축. AI 답변은 SSE로 별도 스트리밍</span></li>
+      <li><b>검색 기능</b><span>7종 도구를 사용하는 검색 Agent 구현, 실패 시 기본 검색으로 전환</span></li>
+      <li><b>품질 검증</b><span>Golden Set 1,352건과 LLM-as-Judge 기반 CI 회귀 평가 구축</span></li>
+    </ul>
+  </section>
+
   <div id="problem" class="pa">
     <div><h4>Problem</h4><p>"임산부가 먹어도 되는 진통제" 같은 자연어 질의에 키워드 완전일치 검색은 속수무책이었습니다. 의약품 도메인에서 오답은 곧 위험이라 일반 LLM 챗봇을 그대로 붙일 수 없었습니다.</p></div>
     <div><h4>Approach</h4><p>여러 소스를 가중 결합하는 하이브리드 검색 위에 RAG를 얹고, 답변은 검색 결과와 대조해 걸렀습니다. 튜닝은 하나 고치면 다른 데가 깨지기 때문에 품질 자체를 CI 회귀 테스트로 만들었습니다.</p></div>

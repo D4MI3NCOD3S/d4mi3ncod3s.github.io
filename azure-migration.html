@@ -35,6 +35,15 @@
   </div>
   <nav class="subnav" aria-label="이 페이지"><a href="#problem">Problem</a><a href="#before-after">Before / After</a><a href="#architecture">위험 분리 · 런북</a><a href="#decisions">Decisions</a><a href="#contribution">Contribution · Metrics</a><a href="#related">Related</a></nav>
 
+  <section class="case-brief" aria-label="핵심 성과">
+    <h2>핵심 성과</h2>
+    <ul>
+      <li><b>이관</b><span>물리 서버 7대 기반 서비스를 Azure로 전환</span></li>
+      <li><b>검증</b><span>DB 객체 1,400개 이상 전수 대조</span></li>
+      <li><b>전환</b><span>파일 경로를 미리 전환하고 단일 심야 컷오버 1회차 완료</span></li>
+    </ul>
+  </section>
+
   <div class="pa" id="problem">
     <div><h4>Problem</h4><p>20년 된 서비스 전체가 자체 IDC의 물리 서버 7대(운영 웹 2 · 테스트 · API · 파일 · DB 2)에서 돌고 있었습니다. 2009~2014년 세대 장비에 Windows Server · SQL Server 기술지원 종료로 보안 취약까지 겹쳤습니다. 병의원 · 약국이 매일 쓰는 서비스라 한 번의 심야 컷오버로 끝내야 했고, 코드 곳곳에 파일 경로가 하드코딩되어 있었습니다.</p></div>
     <div><h4>Approach</h4><p>컷오버 당일에 DB · 파일 · DNS · 애플리케이션을 한꺼번에 바꾸면 문제가 생겨도 원인을 모르고 롤백 지점도 없습니다. 그래서 애플리케이션과 파일 경로 전환을 몇 달 앞당겨 끝내고, 당일에는 DB와 DNS만 넘기도록 위험을 나눴습니다.</p></div>

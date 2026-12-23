@@ -35,9 +35,23 @@
   </div>
   <nav class="subnav" aria-label="이 페이지"><a href="#problem">Problem</a><a href="#architecture">Architecture</a><a href="#decisions">Engineering</a><a href="#validation">Validation</a><a href="#contribution">Contribution</a><a href="#related">Related</a></nav>
 
+    <section class="case-brief" aria-label="핵심 성과">
+    <h2>핵심 성과</h2>
+    <ul>
+      <li><b>신규 구축</b><span>.NET 8로 처방 점검 규칙 22종 설계·개발·검증</span></li>
+      <li><b>정확성</b><span>테스트 DB에서 심평원 공식 쿼리 약 130만 쌍 대조, 불일치 0건</span></li>
+      <li><b>처리량</b><span>기존 운영 시간대 최고 1,500~1,700건/시간, 신규 테스트 DB 4워커 666건/분</span></li>
+    </ul>
+  </section>
+
   <div id="problem" class="pa">
     <div><h4>Problem</h4><p>운영 처방 DB는 약 830만 행(8,296,302행, 2년치)이고 하루 약 2만 건이 유입됩니다. 처방 DUR 점검은 여러 규칙을 정확히 적용해야 하며, 처방일에 맞는 기준 버전 선택과 동시 처리 안전성도 필요했습니다.</p></div>
     <div><h4>Approach</h4><p>기존 배치에 덧대는 대신 .NET 8로 새로 구축했습니다. 점검 규칙을 배치가 직접 소유하고, 작업 선점·확정·재시도·복구를 명시적인 상태 흐름으로 관리하도록 설계했습니다.</p></div>
+  </div>
+
+  <div class="decisions">
+    <div class="dec"><b>기존 배치의 운영 병목</b><p>11월 4일 운영 DB에서 시간대별 점검 완료 건수를 집계했습니다. 가장 많이 처리한 시간대는 1,500~1,700건으로, 분당 약 25~28건에 해당했습니다. 처방 한 건을 시작할 때마다 약 820만 행을 읽는 대상 조회에 3.65초가 걸렸습니다.</p></div>
+    <div class="dec"><b>유입 집중과 처리 지연</b><p>오전 유입이 시간당 1,782~1,842건으로 늘면서 대기열이 쌓였습니다. 이날 처리 지연은 p50 5분, p90 3.8시간, p99 23시간이었고 점심 이후 대기열이 해소됐습니다.</p></div>
   </div>
 
   <div id="validation" class="metrics" aria-label="규모와 검증 결과">
@@ -47,7 +61,8 @@
     <div class="mt"><b>약 130만 쌍</b><span>심평원 공식 쿼리 대조</span><em>불일치 0건</em></div>
     <div class="mt"><b>0.3 → 3.7건/초</b><span>처방 간 이력 조회</span><em>테스트 DB · 약 12배</em></div>
     <div class="mt"><b>31 → 9회</b><span>결과 저장 DB 왕복</span><em>다중 행 저장 적용</em></div>
-    <div class="mt"><b>666건/분</b><span>4워커 처리량</span><em>구 배치 대비 약 23배 · 테스트 DB·개발 PC 실측</em></div>
+    <div class="mt"><b>25~28건/분</b><span>기존 배치 환산 처리량</span><em>11월 4일 운영 시간대 최고치 기준</em></div>
+    <div class="mt"><b>666건/분</b><span>신규 배치 4워커 처리량</span><em>테스트 DB·개발 PC 실측</em></div>
     <div class="mt"><b>중복 0 · 교착 0</b><span>동시 처리 검증</span><em>8–16워커</em></div>
   </div>
 
@@ -71,7 +86,7 @@
   <div id="decisions" class="decisions">
     <div class="dec"><b>새 점검 엔진을 구축</b><p>기존 동작은 비교 기준으로 사용하고, 신규 배치가 규칙과 작업 처리를 직접 소유하도록 분리했습니다.</p></div>
     <div class="dec"><b>이력 조회 병목을 인덱스와 파라미터 형식으로 해결</b><p>약 623만 행 테스트 DB에서 이력 조회 병목을 확인했습니다. 인덱스를 설계하고 문자열 파라미터 형식을 바로잡아 처리량을 초당 0.3건에서 3.7건으로 높였습니다(약 12배).</p></div>
-    <div class="dec"><b>결과 저장을 다중 행 INSERT로 변경</b><p>처방당 DB 왕복 31회를 9회로 줄였습니다. 4워커 기준 666건/분으로, 구 배치 대비 약 23배 처리량을 확인했습니다. 성능은 테스트 DB와 개발 PC에서 측정했습니다.</p></div>
+    <div class="dec"><b>결과 저장을 다중 행 INSERT로 변경</b><p>처방당 DB 왕복을 31회에서 9회로 줄였습니다. 신규 배치는 테스트 DB와 개발 PC에서 4워커 기준 분당 666건을 처리했습니다. 운영 실측과 측정 환경이 달라 배포 후 처리량을 다시 확인해야 합니다.</p></div>
     <div class="dec"><b>기준 데이터 교체 중에도 기존 스냅샷 유지</b><p>새 데이터를 메모리에 준비한 뒤 일괄 교체해 적재 중단을 피하고, 신규 적재가 실패하면 기존 캐시로 계속 점검합니다.</p></div>
     <div class="dec"><b>프로세스 종료와 동시 처리 검증</b><p>8–16워커 동시 선점, 강제 종료 후 재시작을 시험해 중복 처리와 교착 없이 복구되는지 확인했습니다.</p></div>
   </div>

@@ -35,6 +35,15 @@
   </div>
   <nav class="subnav" aria-label="이 페이지"><a href="#problem">Problem</a><a href="#before-after">Before / After</a><a href="#architecture">Pipeline</a><a href="#decisions">Trade-off</a><a href="#contribution">Contribution · Metrics</a><a href="#related">Related</a></nav>
 
+  <section class="case-brief" aria-label="핵심 성과">
+    <h2>핵심 성과</h2>
+    <ul>
+      <li><b>설계·구현</b><span>외부 식별 API를 자체 Vision·검색 파이프라인으로 전환하는 작업 주도</span></li>
+      <li><b>기여 범위</b><span>전체 커밋 108건 중 본인 88건, 팀원 20건</span></li>
+      <li><b>품질 기준선</b><span>이미지 999장과 Top-K 평가 하네스로 기준선 측정</span></li>
+    </ul>
+  </section>
+
   <div id="problem" class="pa">
     <div><h4>Problem</h4><p>각인 · 모양 · 색상으로 알약을 찾는 기능이 외부 식별 API에 의존했습니다. 비용 · 지연 · 장애가 외부에 묶여 있었고, 정확도를 우리가 개선할 방법이 없었습니다.</p></div>
     <div><h4>Approach</h4><p>Vision LLM 단독으로는 각인 오독이 잦아, 규칙 기반 보정을 LLM 앞뒤에 배치했습니다. "10초"라는 지연 예산을 먼저 정하고 그 안에서 정확도를 최대화했습니다.</p></div>
