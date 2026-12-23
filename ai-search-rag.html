@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Search · RAG — 이원복</title>
-<meta name="description" content="키워드 검색을 Hybrid Search + RAG로 바꾸고 골든셋 · LLM-judge · CI 회귀 평가로 품질을 관리한 케이스 스터디. 정확도 87.7 → 94.7%.">
+<meta name="description" content="키워드 검색을 Hybrid Search + RAG로 확장하고, Agent 도구·답변 안전장치·LLM-as-Judge·CI 회귀평가를 구축한 케이스 스터디.">
 <meta property="og:title" content="AI Search · RAG — 이원복">
-<meta property="og:description" content="키워드 검색을 Hybrid Search + RAG로 바꾸고 골든셋 · LLM-judge · CI 회귀 평가로 품질을 관리한 케이스 스터디. 정확도 87.7 → 94.7%.">
+<meta property="og:description" content="키워드 검색을 Hybrid Search + RAG로 확장하고, Agent 도구·답변 안전장치·LLM-as-Judge·CI 회귀평가를 구축한 케이스 스터디.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -98,7 +98,8 @@
     <div class="dec"><b>인기도 소스에 유사도 하한</b><p>"혈압약" 검색에 무관한 인기약이 섞이던 원인. 하한을 추가하고 자연어 질의에서는 인기도 가중치를 낮춤.</p></div>
     <div class="dec"><b>토큰별 UNION</b><p>"아스피린과 타이레놀"에서 인기약이 슬롯을 독점 → 약품마다 공정하게 슬롯 배정.</p></div>
     <div class="dec"><b>효능 텍스트 사전 추출</b><p>JSONB 추출 + 9만 행 seq scan이 병목 → 컬럼으로 미리 뽑고 인덱스 분리. <span class="vs">11.7s → 0.46s (EXPLAIN 기준)</span></p></div>
-    <div class="dec"><b>모델 티어링 + 서킷브레이커</b><p>요약은 빠른 티어로 1차 처리하고 폴백을 둠. 응답 없는 모델은 끊음. <span class="vs">24s → 8s</span></p></div>
+    <div class="dec"><b>모델 티어링 + 서킷브레이커</b><p>빠른 모델을 우선 사용하고 응답이 없으면 연결을 끊어 폴백하도록 구성했습니다.</p></div>
+    <div class="dec"><b>검색 결과 먼저 표시 · 답변은 SSE</b><p>검색 8.6초와 답변 생성 15.5초의 직렬 대기를 분리했습니다. 검색 결과 화면 대기는 24.1초에서 약 8초로 줄었고, 약 8초는 전체 답변 완료 시간이 아닙니다.</p></div>
     <div class="dec"><b>숨기지 않고 알린다</b><p>AI 판단으로 결과를 감추던 로직을 "관련도 낮음" 표시로 전환.</p></div>
   </div>
 
@@ -106,20 +107,21 @@
     <div>
       <p class="block-title">My Contribution</p>
       <ul>
-        <li><b>Hybrid Search</b> — 4소스 랭킹, 질의 유형별 가중치</li>
+        <li><b>Hybrid Search</b> — 4소스 랭킹, 질의 유형별 가중치, 지목 제품 고정·단위 정규화·금기 필터</li>
         <li><b>Embedding · Vector DB</b> — 임베딩 모델 3종 벤치마크 후 교체, IVFFlat → HNSW</li>
-        <li><b>RAG · Agentic RAG</b> — 도구 설계, 멀티턴 참조 해소</li>
+        <li><b>RAG · Agentic RAG</b> — 도구 7종, 최대 6턴, 실패 시 기본 검색으로 폴백</li>
         <li><b>안전장치</b> — Hallucination Guard, 결정적 금기 규칙</li>
         <li><b>평가 체계</b> — 골든셋 생성기, LLM-judge, CI 워크플로우</li>
-        <li><b>성능</b> — 쿼리 실행 계획 분석, 캐시, 모델 티어링</li>
+        <li><b>응답 흐름</b> — 검색과 답변 생성 분리, SSE 스트리밍 적용</li>
+        <li><b>쿼리 성능</b> — 실행 계획 분석, 캐시, 모델 티어링</li>
       </ul>
     </div>
     <div class="nums">
       <span class="grp">무엇을 해결했나</span>
-      <div class="n"><b>87.7 → 94.7%</b><span>검색 정확도 · 골든셋 기준<br><i>자연어 · 의도 질의 대응</i></span></div>
-      <div class="n"><b>24s → 8s</b><span>자연어 검색 체감 대기<br><i>캐시 · 모델 티어링 · 리전</i></span></div>
+      <div class="n"><b>지목 제품 · 용량</b><span>검색 누락 오류 수정<br><i>제품 고정 · 단위 정규화 · 금기 필터</i></span></div>
+      <div class="n"><b>24.1s → 약 8s</b><span>검색 결과 화면 대기<br><i>검색 8.6s + 답변 15.5s 분리 · SSE</i></span></div>
       <div class="n"><b>11.7s → 0.46s</b><span>효능 검색 · EXPLAIN 기준<br><i>JSONB seq scan 제거</i></span></div>
-      <div class="n"><b>67 → 100%</b><span>감기약 카테고리 정확도<br><i>few-shot 성분 추출</i></span></div>
+
       <span class="grp">품질을 유지하는 장치</span>
       <div class="n"><b>1,352건</b><span>골든셋 · CI 회귀 평가</span></div>
       <div class="n"><b>100종</b><span>할루시네이션 골든셋 · 기대사실 재현율</span></div>
@@ -128,7 +130,7 @@
   </div>
   <div class="related" id="related">
     <p class="block-title">관련 경험</p>
-    <ul><li><a href="experience.html#exp-perf">자연어 검색 24s → 8s · 효능 쿼리 11.7s → 0.46s</a></li><li><a href="experience.html#exp-guard">Hallucination Guard와 Agentic RAG</a></li><li><a href="experience.html#exp-eval">AI 품질 평가 체계</a></li><li><a href="https://github.com/D4MI3NCOD3S/DRUGINFO-CHATBOT">개인 프로젝트 DrugInfo Chatbot (GitHub)</a></li></ul>
+    <ul><li><a href="experience.html#exp-perf">검색 결과 화면 대기 24.1s → 약 8s · 효능 쿼리 11.7s → 0.46s</a></li><li><a href="experience.html#exp-guard">Hallucination Guard와 Agentic RAG</a></li><li><a href="experience.html#exp-eval">AI 품질 평가 체계</a></li><li><a href="https://github.com/D4MI3NCOD3S/DRUGINFO-CHATBOT">개인 프로젝트 DrugInfo Chatbot (GitHub)</a></li></ul>
   </div>
 </section>
 
