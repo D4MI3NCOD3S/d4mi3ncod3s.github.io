@@ -11,21 +11,24 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232f5bd3'/><text x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'>WB</text></svg>">
+<link rel="stylesheet" href="assets/editorial.css">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 </head>
-<body>
-<nav class="nav">
+<body class="inner-page">
+<a class="skip-link" href="#main">본문으로 이동</a>
+<nav class="nav" aria-label="주요 메뉴">
   <div class="wrap">
-    <a class="brand" href="index.html">이원복</a>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>이원복</a>
     <div class="links">
-      <a class="back" href="index.html">← Overview</a>
-      <a href="legacy-modernization.html">레거시 전면 리뉴얼</a><a href="ai-search-rag.html" aria-current="page">AI Search · RAG</a><a href="vision-pipeline.html">Vision Pipeline</a><a href="azure-migration.html">Azure Migration</a><a href="force-multiplier.html">Force Multiplier</a>
-      <a href="experience.html">Experience</a>
+      <a href="index.html#projects">프로젝트</a>
+      <a href="experience.html">경력</a>
+      <a href="index.html#stack">기술</a>
+      <a href="index.html#contact">연락</a>
     </div>
-    <button class="theme-btn" id="themeBtn" aria-label="다크/라이트 모드 전환">◐</button>
+    <button class="theme-btn" id="themeBtn" aria-label="색상 테마 전환" title="색상 테마 전환"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z"/></svg></button>
   </div>
 </nav>
-<main>
+<main id="main">
 <section class="wrap case detail" id="case-rag" aria-labelledby="c2">
   <div class="case-head">
     <span class="no">CASE 02</span>
