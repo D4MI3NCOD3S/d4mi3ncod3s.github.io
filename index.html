@@ -4,14 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이원복 — 백엔드 개발자</title>
-<meta name="description" content="의료정보 서비스의 백엔드 개발과 운영을 맡아온 이원복의 프로젝트 포트폴리오.">
-<meta property="og:title" content="이원복 — 백엔드 개발자">
-<meta property="og:description" content="의료정보 서비스, 레거시 리뉴얼, 클라우드 이관과 DUR 배치 구축 사례.">
-<meta property="og:type" content="website">
+<meta name="description" content="백엔드 개발자 이원복의 프로젝트와 경력 포트폴리오.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/editorial.css">
+<link rel="stylesheet" href="assets/studio.css">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 </head>
 <body class="home">
@@ -30,75 +28,97 @@
 </nav>
 <main id="main" class="wrap">
   <header class="home-intro">
-    <div>
-      <h1>백엔드 개발자 <strong>이원복</strong>입니다.</h1>
-      <p>C#/.NET과 Python/FastAPI로 의료정보 서비스를 개발하고 운영해 왔습니다. 레거시 리뉴얼, 클라우드 이관, RAG와 DUR 구축을 맡았습니다.</p>
-    </div>
-    <div class="intro-links">
-      <span>비트컴퓨터 · 드럭인포팀</span>
-      <a href="mailto:hwfrzy@gmail.com">이메일 보내기 <span aria-hidden="true">↗</span></a>
-      <a href="https://github.com/D4MI3NCOD3S" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    <h1>백엔드 개발자 <strong>이원복</strong>입니다.</h1>
+    <div class="intro-bottom">
+      <p>C#/.NET과 Python으로 백엔드 서비스를 개발하고 운영합니다. 레거시 리뉴얼, 데이터 처리, 클라우드 전환을 경험했습니다.</p>
+      <div class="intro-links">
+        <a href="mailto:hwfrzy@gmail.com">이메일 <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/D4MI3NCOD3S" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </header>
-
   <section id="projects" class="home-projects" aria-labelledby="project-title">
-    <div class="section-head"><h2 id="project-title">대표 프로젝트</h2><span class="section-note">선정 사례 5건</span></div>
-    <article class="feature" id="metrics">
-      <div class="feature-copy">
-        <p class="feature-meta">.NET 8 · SQL Server · DUR</p>
-        <h3>처방 DUR 점검 배치<br>신규 구축</h3>
-        <p>22종의 처방 점검 규칙과 작업 선점, 복구 흐름을 설계하고 테스트 DB에서 검증했습니다.</p>
-        <a class="feature-link" href="dur-batch.html">프로젝트 살펴보기 <span aria-hidden="true">↗</span></a>
+    <div class="section-head"><h2 id="project-title">대표 프로젝트</h2><span class="section-note">5개의 사례</span></div>
+    <article class="cover-project">
+      <div class="cover-copy">
+        <span class="case-number">01 / 05</span>
+        <h3>20년 레거시 서비스<br> 전면 리뉴얼</h3>
+        <p>ASP.NET 기반 서비스를 FastAPI와 PostgreSQL로 전환했습니다. 7명 팀에서 백엔드 개발과 릴리즈 조율을 맡았습니다.</p>
+        <a class="case-link-main" href="legacy-modernization.html">케이스 스터디 보기 <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="feature-figure" aria-label="DUR 작업 흐름">
-        <div class="figure-head"><span>점검 작업 흐름</span><span>처방 접수부터 확정까지</span></div>
-        <div class="figure-flow" aria-hidden="true">
-          <div><small>01</small><b>접수</b><span>입력 저장</span></div>
-          <div><small>02</small><b>점검</b><span>규칙 22종</span></div>
-          <div><small>03</small><b>확정</b><span>해시 재검증</span></div>
+      <div class="cover-tech">
+        <p>사용 기술</p>
+        <div class="tech-transition">
+          <div class="tech-group">
+            <span class="tech-label">기존</span>
+            <div class="tech-list">
+              <span class="tech-logo"><img src="assets/logos/dot-net.svg" alt="">ASP.NET</span>
+              <span class="tech-logo"><img src="assets/logos/microsoftsqlserver.svg" alt="">SQL Server</span>
+            </div>
+          </div>
+          <span class="tech-arrow" aria-hidden="true">→</span>
+          <div class="tech-group">
+            <span class="tech-label">전환 후</span>
+            <div class="tech-list">
+              <span class="tech-logo"><img src="assets/logos/fastapi.svg" alt="">FastAPI</span>
+              <span class="tech-logo"><img src="assets/logos/postgresql.svg" alt="">PostgreSQL</span>
+              <span class="tech-logo"><img src="assets/logos/vuejs.svg" alt="">Vue</span>
+            </div>
+          </div>
         </div>
-        <div class="figure-foot"><b>666건/분</b><span>4워커 · 테스트 DB 실측</span></div>
       </div>
     </article>
-    <div class="project-list">
-      <a class="project-row" href="legacy-modernization.html">
-        <span class="project-num">01</span>
-        <span class="project-name"><b>20년 레거시 서비스 전면 리뉴얼</b><small>백엔드 구현 · 프로젝트 조율</small></span>
-        <span class="project-result">681 / 1,129 <small>본인 커밋</small></span>
-        <span class="row-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="project-row" href="ai-search-rag.html">
-        <span class="project-num">02</span>
-        <span class="project-name"><b>Hybrid Search와 RAG</b><small>검색 API · AI 품질 평가</small></span>
-        <span class="project-result">24초 → 약 8초 <small>검색 결과 화면 대기</small></span>
-        <span class="row-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="project-row" href="vision-pipeline.html">
-        <span class="project-num">03</span>
-        <span class="project-name"><b>알약 이미지 식별 파이프라인</b><small>Vision · 후보 검색 · 평가</small></span>
-        <span class="project-result">999장 <small>평가셋</small></span>
-        <span class="row-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="project-row" href="azure-migration.html">
-        <span class="project-num">04</span>
-        <span class="project-name"><b>온프레미스 IDC에서 Azure로 이관</b><small>DB 전환 · 컷오버</small></span>
-        <span class="project-result">서버 7대 <small>Azure 이관</small></span>
-        <span class="row-arrow" aria-hidden="true">↗</span>
-      </a>
+    <div class="project-gallery">
+      <article class="gallery-item">
+        <div class="gallery-title"><span class="case-number">02 / 05</span><h3><a href="ai-search-rag.html">Hybrid Search와 RAG</a></h3></div>
+        <p>검색 API와 AI 품질 평가 · 검색 결과 화면 대기 24초에서 약 8초</p>
+        <div class="tech-list">
+          <span class="tech-logo"><img src="assets/logos/python.svg" alt="">Python</span>
+          <span class="tech-logo"><img src="assets/logos/postgresql.svg" alt="">PostgreSQL</span>
+          <span class="tech-logo"><img src="assets/logos/azure.svg" alt="">Azure</span>
+          <span class="tech-logo"><img src="assets/logos/amazonwebservices.svg" alt="">AWS</span>
+        </div>
+      </article>
+      <article class="gallery-item">
+        <div class="gallery-title"><span class="case-number">03 / 05</span><h3><a href="vision-pipeline.html">알약 이미지 식별 파이프라인</a></h3></div>
+        <p>Vision 특징 추출과 후보 검색 · 평가셋 999장</p>
+        <div class="tech-list">
+          <span class="tech-logo"><img src="assets/logos/python.svg" alt="">Python</span>
+          <span class="tech-logo"><img src="assets/logos/fastapi.svg" alt="">FastAPI</span>
+          <span class="tech-logo"><img src="assets/logos/redis.svg" alt="">Redis</span>
+        </div>
+      </article>
+      <article class="gallery-item">
+        <div class="gallery-title"><span class="case-number">04 / 05</span><h3><a href="azure-migration.html">온프레미스 IDC에서 Azure로 이관</a></h3></div>
+        <p>물리 서버 7대 전환 · DB 대조와 컷오버</p>
+        <div class="tech-list">
+          <span class="tech-logo"><img src="assets/logos/azure.svg" alt="">Azure</span>
+          <span class="tech-logo"><img src="assets/logos/microsoftsqlserver.svg" alt="">SQL Server</span>
+          <span class="tech-logo"><img src="assets/logos/redis.svg" alt="">Redis</span>
+        </div>
+      </article>
+      <article class="gallery-item">
+        <div class="gallery-title"><span class="case-number">05 / 05</span><h3><a href="dur-batch.html">처방 DUR 점검 배치 신규 구축</a></h3></div>
+        <p>.NET 8 · 점검 규칙 22종 · 테스트 DB에서 4워커 666건/분</p>
+        <div class="tech-list">
+          <span class="tech-logo"><img src="assets/logos/csharp.svg" alt="">C#</span>
+          <span class="tech-logo"><img src="assets/logos/dot-net.svg" alt="">.NET 8</span>
+          <span class="tech-logo"><img src="assets/logos/microsoftsqlserver.svg" alt="">SQL Server</span>
+          <span class="tech-logo"><img src="assets/logos/python.svg" alt="">Python</span>
+        </div>
+      </article>
     </div>
   </section>
-
   <section class="home-section" id="collaboration">
-    <div class="section-head"><h2>협업 사례</h2><span class="section-note">7명 리뉴얼 팀</span></div>
+    <div class="section-head"><h2>협업 사례</h2></div>
     <div class="editorial-list">
       <a href="experience.html#exp-decisions"><b>프로젝트 범위 조율</b><span>미결 의사결정 12건을 관리하고 범위 3건을 조정했습니다.</span><i aria-hidden="true">↗</i></a>
       <a href="experience.html#exp-release"><b>릴리즈 일정 협의</b><span>검증 현황과 대안을 제시해 릴리즈를 2주 조정했습니다.</span><i aria-hidden="true">↗</i></a>
       <a href="force-multiplier.html"><b>팀의 AI 활용 지원</b><span>Claude Code 가이드와 코칭, 반복 업무 자동화를 진행했습니다.</span><i aria-hidden="true">↗</i></a>
     </div>
   </section>
-
   <section class="home-section" id="stack">
-    <div class="section-head"><h2>기술</h2><span class="section-note">프로젝트에서 사용한 기술</span></div>
+    <div class="section-head"><h2>기술</h2></div>
     <dl class="home-stack">
       <div><dt>Backend</dt><dd>C# · .NET · Python · FastAPI</dd></div>
       <div><dt>Data</dt><dd>SQL Server · PostgreSQL · Redis</dd></div>
@@ -106,7 +126,6 @@
       <div><dt>Infrastructure</dt><dd>Azure · AWS · Docker · GitHub Actions</dd></div>
     </dl>
   </section>
-
   <section class="home-section" id="career">
     <div class="section-head"><h2>경력</h2><a class="text-link" href="experience.html">전체 경험 보기 ↗</a></div>
     <div class="career-line"><span>2023.07 ~ 현재</span><b>비트컴퓨터 · 드럭인포팀</b><p>기획으로 입사해 개발로 전향했습니다. 의료정보 서비스 운영과 리뉴얼, 클라우드 이관을 맡았습니다.</p></div>
