@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>전체 경험 — 이원복</title>
-<meta name="description" content="이원복의 전체 경험 20건, 연도별 Timeline, 일하는 방식.">
+<meta name="description" content="이원복의 전체 경험 21건, 연도별 Timeline, 일하는 방식.">
 <meta property="og:title" content="전체 경험 — 이원복">
-<meta property="og:description" content="이원복의 전체 경험 20건, 연도별 Timeline, 일하는 방식.">
+<meta property="og:description" content="이원복의 전체 경험 21건, 연도별 Timeline, 일하는 방식.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -33,7 +33,7 @@
 <section class="wrap" id="experience">
   <div class="section-head">
     <h1 class="page-title">전체 경험</h1>
-    <p>20건 · 분야로 거르고, 펼쳐서 자세히</p>
+    <p>21건 · 분야로 거르고, 펼쳐서 자세히</p>
   </div>
 
   <div class="notice" role="note">
@@ -51,6 +51,19 @@
   </div>
 
   <div class="grid" id="cards" data-initial="all">
+
+    <article class="card" id="exp-integration" data-tags="pm ops backend">
+      <div class="tags"><span class="tag">PM · 리더십</span><span class="tag">레거시 운영</span><span class="when">2023.07 – 현재</span></div>
+      <h3>병원 기술지원과 EMR·OpenAPI 연동 설계</h3>
+      <p class="hook">병원 방문과 고객 미팅에서 업무 흐름을 파악하고, 외부 시스템이 자사 서비스를 연결할 수 있도록 API와 연동 가이드를 정리했습니다.</p>
+      <div class="metric"><span class="big">요구 분석 · 연동 가이드</span><span class="cap">현장 기술지원 · 고객 개발자 지원</span></div>
+      <details><summary>자세히</summary><div class="body"><dl>
+        <dt>현장 지원</dt><dd>팀장과 병원 기술영업에 동행해 서비스 사용법과 실무를 안내하고, 담당자의 업무 흐름과 요청사항을 파악했습니다.</dd>
+        <dt>OpenAPI</dt><dd>고객 미팅을 바탕으로 제공할 데이터와 전달 방식을 설계하고 API를 개발·배포했습니다. 고객사 개발자용 문서를 작성해 전달하고 연동 중 오류와 변경 요청에 대응했습니다.</dd>
+        <dt>EMR 연동</dt><dd>병원 EMR 업체에 상황별 API 호출 시점, 표시 화면, 후속 처리와 업무 종료까지의 사용자 시나리오를 정리해 연동 가이드를 제공했습니다.</dd>
+      </dl></div></details>
+    </article>
+
 
     <article class="card" id="exp-dotnet" data-tags="ops backend">
       <div class="tags"><span class="tag">레거시 운영</span><span class="tag">Backend · Data</span><span class="when">2024.01 –</span></div>
@@ -89,7 +102,7 @@
       <details><summary>자세히</summary><div class="body"><dl>
         <dt>상황</dt><dd>릴리즈를 19일 앞둔 시점에 통합 테스트케이스는 공식 실행 전, AI Q&amp;A는 237건 중 5건만 실행된 상태였고 테스터 교육도 하지 않은 상태였습니다.</dd>
         <dt>한 일</dt><dd><ul>
-          <li>릴리즈 조건을 미리 선언: 레거시 동치성 diff=0, 보안 회귀(결제·세션·IDOR), 부하 테스트</li>
+          <li>릴리즈 조건을 미리 선언: 레거시 동치성, 보안 회귀와 부하 테스트를 릴리즈 검증 항목으로 제안</li>
           <li>라우팅 스왑 기반 즉시 롤백 구조라 영향이 Soft-Launch 기간 단축에만 그친다는 점을 논증</li>
           <li>"무엇을 포기하면 지킬 수 있고, 지금 포기하면 무엇을 잃는지"를 선택지로 제시</li>
         </ul></dd>
@@ -184,7 +197,7 @@
       </dl></div></details>
     </article>
 
-    <article class="card" id="exp-dur" data-tags="backend ops">
+    <article class="card" id="exp-dur-api" data-tags="backend ops">
       <div class="tags"><span class="tag">Backend · Data</span><span class="tag">레거시 운영</span><span class="when">2026.06 – 08</span></div>
       <h3>심평원 DUR 연동을 .NET 8 내부 API로, Broker / Direct 이중 모드</h3>
       <p class="hook">레거시 서비스들이 함께 쓰는 DUR 연동을 .NET 8 내부 API에 두고, 연동 경로 한쪽이 죽어도 서비스가 유지되도록 이중화했습니다.</p>
@@ -233,7 +246,7 @@
           <li>권한 게이트가 이 서비스의 핵심 리스크라 비로그인 / 무료 / 유료를 모든 케이스의 축으로 둠</li>
           <li>QA 시트에 FAQ 반영 여부까지 기록해 테스트가 곧 CS 준비가 되게 함</li>
         </ul></dd>
-        <dt>사고를 프로세스로</dt><dd>마이그레이션 적용 오류와 조회 부하 사고를 겪은 뒤 중복 감지 가드, 적용 리허설, 부하 테스트를 릴리즈 전제 조건으로 넣었습니다.</dd>
+        <dt>사고를 프로세스로</dt><dd>마이그레이션 적용 오류와 조회 부하 사고를 겪은 뒤 중복 감지와 적용 리허설, 부하 테스트 필요성을 재발방지 항목으로 정리했습니다.</dd>
       </dl></div></details>
     </article>
 
@@ -257,14 +270,14 @@
       <div class="tags"><a class="case-link" href="legacy-modernization.html">CASE 01 →</a><span class="tag">Backend · Data</span><span class="tag">프로젝트 조율</span><span class="when">2026.02 – 09</span></div>
       <h3>20년 레거시 서비스 전면 리뉴얼, 직접 구현과 프로젝트 조율</h3>
       <p class="hook">7명 팀과 협업하며 리뉴얼 커밋 1,129건 중 681건(60%)을 작성하고, 운영을 유지하며 ASP.NET 모놀리스를 FastAPI · Vue 3 · PostgreSQL로 옮겼습니다.</p>
-      <div class="metric"><span class="big">681 / 1,129</span><span class="cap">리뉴얼 커밋 · +145,552줄 · 2026.09.14 정식 오픈</span></div>
+      <div class="metric"><span class="big">681 / 1,129</span><span class="cap">리뉴얼 커밋 · +145,552줄 · 2026.09.14 릴리스 · 12.01 레거시 차단</span></div>
     </article>
 
     <article class="card" id="exp-dur" data-tags="backend ops">
       <div class="tags"><a class="case-link" href="dur-batch.html">CASE 05 →</a><span class="tag">Backend · Data</span><span class="tag">운영 자동화</span><span class="when">2026.11 – 12</span></div>
       <h3>약 830만 행 처방 DB를 대상으로 DUR 배치 신규 구축</h3>
-      <p class="hook">운영 처방 테이블 8,296,302행(2년치)과 하루 약 2만 건 유입 규모를 기준으로 .NET 8 배치를 새로 만들었습니다. 검증은 테스트 DB·개발 PC에서 했고 운영 배포를 앞두고 있습니다.</p>
-      <div class="metric"><span class="big">22종 규칙 · 170건 테스트</span><span class="cap">심평원 공식 쿼리 약 130만 쌍 대조 · 불일치 0건 · 신규 테스트 4워커 666건/분</span></div>
+      <p class="hook">운영 처방 테이블 8,296,302행(2년치)과 하루 약 2만 건 유입 규모를 기준으로 .NET 8 배치를 새로 만들었습니다. 점검 규칙과 작업 복구를 검증하고 신규 배치를 운영에 배포했습니다.</p>
+      <div class="metric"><span class="big">22종 규칙 · 170건 테스트</span><span class="cap">공식 점검 쿼리 대조 불일치 0건 · 운영 배포 완료</span></div>
     </article>
 
     <article class="card" id="exp-rag" data-tags="ai">
@@ -277,15 +290,15 @@
     <article class="card" id="exp-eval" data-tags="ai">
       <div class="tags"><a class="case-link" href="ai-search-rag.html">CASE 02 →</a><span class="tag">AI · RAG</span><span class="when">2025.12 –</span></div>
       <h3>"좋아졌다"를 CI 회귀 테스트로: AI 품질 평가 체계</h3>
-      <p class="hook">RAG 튜닝은 하나 고치면 다른 데가 깨집니다. 골든셋, LLM-as-Judge, 외부 LLM 교차검증을 CI에서 매번 돌리도록 만들었습니다.</p>
-      <div class="metric"><span class="big">1,352건</span><span class="cap">골든셋 · 할루시네이션 100종 · 평가 워크플로우 3종 CI 자동 실행</span></div>
+      <p class="hook">RAG 튜닝은 하나 고치면 다른 데가 깨집니다. 골든 후보 검수와 LLM-as-Judge를 구성하고 CI에서 주간 회귀 평가를 실행하도록 연결했습니다.</p>
+      <div class="metric"><span class="big">1,352건</span><span class="cap">골든 후보 검수 · LLM-as-Judge · 주간 회귀 평가</span></div>
     </article>
 
     <article class="card" id="exp-perf" data-tags="ai backend">
       <div class="tags"><a class="case-link" href="ai-search-rag.html">CASE 02 →</a><span class="tag">Backend · Data</span><span class="when">2026</span></div>
-      <h3>검색 결과 화면 대기 24초에서 약 8초로</h3>
-      <p class="hook">검색 8.6초와 답변 생성 15.5초의 직렬 대기를 분리하고 SSE 스트리밍을 적용했습니다. 약 8초는 전체 답변 완료 시간이 아니라 검색 결과 화면 대기 시간입니다.</p>
-      <div class="metric"><span class="from">11.7s</span><span class="arrow">→</span><span class="big">0.46s</span><span class="cap">효능 검색 쿼리 (EXPLAIN 기준)</span></div>
+      <h3>검색 결과와 AI 답변의 표시 흐름 분리</h3>
+      <p class="hook">검색 결과를 먼저 표시하고 AI 답변은 SSE로 스트리밍하도록 응답 흐름을 분리했습니다.</p>
+      <div class="metric"><span class="big">SSE</span><span class="cap">검색 결과와 AI 답변을 단계별로 표시</span></div>
     </article>
 
     <article class="card" id="exp-guard" data-tags="ai">
@@ -309,7 +322,7 @@
 </section>
 
 <section class="wrap" id="timeline">
-  <div class="section-head"><h2>Timeline</h2><p>기획으로 입사해 6개월 만에 개발로 전향했습니다</p></div>
+  <div class="section-head"><h2>Timeline</h2><p>기획·기술지원에서 백엔드 개발과 프로젝트 조율로 업무를 넓혔습니다</p></div>
   <ol class="growth" aria-label="성장 흐름"><li>Planning</li><li>Backend</li><li>Cloud</li><li>AI</li><li>Delivery</li></ol>
   <div class="years">
     <div class="year">
@@ -342,7 +355,7 @@
     <div class="principle"><b>일정 협상은 대안으로 한다</b><span>"못 합니다"가 아니라 무엇을 포기하면 되고, 포기하면 무엇을 잃는지를 제시한다.</span><a href="experience.html#exp-release" data-card>릴리즈 2주 연기 →</a></div>
     <div class="principle"><b>안 만들어도 되는 걸 찾는 것도 설계다</b><span>범위를 줄이는 판단이 코드를 빨리 짜는 것보다 효과가 컸다.</span><a href="experience.html#exp-census" data-card>레거시 전수 센서스 →</a></div>
     <div class="principle"><b>품질은 측정해야 유지된다</b><span>느낌으로 판단하던 AI 답변을 골든셋과 CI 회귀평가로 옮긴 것이 가장 오래 남는 자산이다.</span><a href="ai-search-rag.html">CASE 02 · AI 품질 평가 →</a></div>
-    <div class="principle"><b>지표보다 원인</b><span>seq scan, 소스 가중치, 슬롯 독점, 워터마크 신뢰성처럼 병목의 구조를 규명하고 최소한만 바꾼다.</span><a href="experience.html#exp-perf" data-card>쿼리 최적화 11.7s → 0.46s →</a></div>
+    <div class="principle"><b>지표보다 원인</b><span>seq scan, 소스 가중치, 슬롯 독점, 워터마크 신뢰성처럼 병목의 구조를 규명하고 최소한만 바꾼다.</span><a href="experience.html#exp-perf" data-card>검색 응답 흐름 설계 →</a></div>
     <div class="principle"><b>한 번에 바꾸는 것을 줄인다</b><span>되돌릴 수 있는 단위로 쪼갠다. 운영은 고치는 일이 아니라 다음에 덜 고쳐도 되게 만드는 일이다.</span><a href="experience.html#exp-azure" data-card>Azure 이관 →</a></div>
     <div class="principle"><b>기술보다 "누구에게 무엇을"</b><span>약국이 매일 쓰는 건 검색 화면이 아니라 약봉투다. 무엇이 진짜 사용 지점인지는 운영이 알려준다.</span><a href="experience.html#exp-solo" data-card>3년 단독 운영 →</a></div>
     <div class="principle"><b>속도와 통제는 같은 문서에</b><span>AI 확산 계획에는 리스크 통제안이 함께 있어야 승인되고, 사고가 안 난다.</span><a href="force-multiplier.html">Force Multiplier →</a></div>

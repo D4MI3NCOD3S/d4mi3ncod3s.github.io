@@ -34,7 +34,7 @@
   <div class="case-head">
     <span class="no">CASE 01</span>
     <h1 class="case-title" id="c1">20년 레거시 서비스 전면 리뉴얼</h1>
-    <div class="case-meta"><span><b>기간</b> 2026.02 – 2026.09.14 오픈</span><span><b>역할</b> Backend 직접 구현 · 프로젝트 조율 · 최다 기여 개발자</span><span><b>팀</b> 7명 크로스펑셔널</span></div>
+    <div class="case-meta"><span><b>기간</b> 2026.02 – 2026.12 · 09.14 릴리스</span><span><b>역할</b> PM · 백엔드 개발</span><span><b>팀</b> 7명 크로스펑셔널</span></div>
     <div class="chips"><span>Python · FastAPI (asyncpg)</span><span>Vue 3</span><span>PostgreSQL 16</span><span>AWS</span><span>GitHub Actions</span><span>CloudFormation</span></div>
   </div>
   <nav class="subnav" aria-label="이 페이지"><a href="#problem">Problem</a><a href="#journey">Journey</a><a href="#before-after">Before / After</a><a href="#architecture">Architecture</a><a href="#decisions">PM × Engineering</a><a href="#contribution">Contribution</a><a href="#related">Related</a></nav>
@@ -62,9 +62,9 @@
     <li>재설계 · 재작성 · 폐기 판정</li>
     <li>신규 서비스 병행 구축</li>
     <li>데이터 정합성 검증</li>
-    <li>테스트 · 보안 · 부하 검증</li>
+    <li>통합 · E2E · 보안 검증</li>
     <li>롤백 가능한 릴리즈</li>
-    <li class="end">2026.09.14 오픈</li>
+    <li class="end">09.14 릴리스 · 12.01 레거시 접속·결제 차단</li>
   </ol>
 
   <div id="before-after" class="ba" role="group" aria-label="Before After 비교">
@@ -127,7 +127,7 @@
     <div class="pe-cols" aria-hidden="true"><span>PM 판단</span><span></span><span>그 판단을 가능하게 한 엔지니어링</span></div>
     <div class="pe-row"><div class="pe-pm"><b>범위 축소 3건</b><span>감사 트리거 513건 미포팅 · 인증 예외 → 계정 일괄 생성 · PG 전환 분리</span></div><i aria-hidden="true">←</i><div class="pe-eng"><b>T-SQL 전수 센서스</b><span>동적 SQL 593 · 커서 113 · NOLOCK 5,090 · 감사 트리거 513 → 군집별 판정</span></div></div>
     <div class="pe-row"><div class="pe-pm"><b>병행 운영 후 전환</b><span>레거시를 끄지 않고 옆에서 구축 · 검증</span></div><i aria-hidden="true">←</i><div class="pe-eng"><b>자가 보정 ETL</b><span>매일 델타 동기화 + 원천 CHECKSUM 대조 · 마이그레이션 러너 86차</span></div></div>
-    <div class="pe-row"><div class="pe-pm"><b>품질 게이트를 릴리즈 조건으로</b><span>통과해야 릴리즈한다고 미리 선언</span></div><i aria-hidden="true">←</i><div class="pe-eng"><b>검증 체계</b><span>SP 재구현 96건 diff=0 · 테스트 191건 · E2E 177 · 보안 회귀 · 부하 테스트</span></div></div>
+    <div class="pe-row"><div class="pe-pm"><b>품질 게이트를 릴리즈 조건으로</b><span>통과해야 릴리즈한다고 미리 선언</span></div><i aria-hidden="true">←</i><div class="pe-eng"><b>검증 체계</b><span>SP 재구현 96건 diff=0 · 테스트 191건 · E2E 177 · 보안 회귀 · 부하 검증 과제</span></div></div>
     <div class="pe-row"><div class="pe-pm"><b>릴리즈 2주 연기, 최종 마일스톤 유지</b><span>숫자와 대안으로 경영진 승인</span></div><i aria-hidden="true">←</i><div class="pe-eng"><b>롤백 가능한 릴리즈</b><span>라우팅 스왑 즉시 롤백 · digest 고정 승격 · 태그 불변</span></div></div>
     <div class="pe-row"><div class="pe-pm"><b>미결 의사결정 12건 · 기술 의사결정 정본</b><span>결정권자 · 기한 · 미결 시 영향</span></div><i aria-hidden="true">←</i><div class="pe-eng"><b>실측 기반 아키텍처</b><span>로그 실측 비용 비교로 EC2 ASG / Lambda 분리 · 단일 PG + JSONB 승격 규칙</span></div></div>
   </div>
