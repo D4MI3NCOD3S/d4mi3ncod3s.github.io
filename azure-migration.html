@@ -70,7 +70,7 @@
         <li>Azure 전면 이관 <small>1회차 컷오버 성공</small></li>
         <li>Azure SQL MI <small>호환성 · SQL Agent 유지</small></li>
         <li>Blob Storage <small>설정 스위치로 전환 · 복구 가능</small></li>
-        <li>구조적 장애 대책 <small>반복 지연을 해결 방안 보고서로 종결</small></li>
+        <li>구조적 장애 대책 <small>반복 지연의 원인 분석과 개선안 승인</small></li>
       </ul>
     </div>
   </div>
@@ -95,7 +95,7 @@
         <div class="node">애플리케이션은 이미 검증됨</div>
       </div>
     </div>
-    <p class="block-title" style="margin-top:26px">컷오버 런북 · 대부분의 구간을 직접 실행</p>
+    <p class="block-title" style="margin-top:26px">전환 작업 순서 · CSP 및 외주사와 작업 조율</p>
     <ol class="steps six">
       <li><b>소스 최신화</b><span>웹 · API · 배치 · 테스트</span></li>
       <li><b>점검 페이지</b><span>리다이렉트 활성화</span></li>
@@ -111,16 +111,16 @@
     <div class="dec"><b>모의 실험 먼저</b><p>운영 구성을 가상서버로 똑같이 재현해 검증한 뒤 착수. <span class="vs">6단계: 분석 → 모의 실험 → 업체 선정 → 이관 → 오픈 → 최적화</span></p></div>
     <div class="dec"><b>MSP 4사 동일 기준 비교</b><p>3년 총비용 · 사후관리 포함 여부 · 방화벽/WAF · 부하 여유 · 라이선스 방식(Windows CSP, SQL Server 2019 vs 2022). <span class="vs">되돌리기 어려운 다년 비용 결정</span></p></div>
     <div class="dec"><b>Azure SQL MI 선택</b><p>기존 코드와의 호환성과 SQL Agent 작업을 그대로 유지하기 위해.</p></div>
-    <div class="dec"><b>"옮겼다"가 아니라 "빠짐없이"</b><p>이관 전후 7개 DB의 테이블 · 뷰 · 프로시저 · 함수 · 제약을 객체 단위로 대조. 조용히 빠진 프로시저 하나가 몇 달 뒤에 터지기 때문.</p></div>
-    <div class="dec"><b>세 번째 장애는 고치지 않고 보고</b><p>이관 후 같은 지연이 반복되자 개별 수정 대신 "구조 문제"로 묶은 해결 방안 보고서를 써서 승인받고 종결.</p></div>
+    <div class="dec"><b>DB 객체 누락 검증</b><p>이관 전후 7개 DB의 테이블·뷰·프로시저·함수·제약을 객체 단위로 대조하고 차이가 있는 항목을 추적했습니다.</p></div>
+    <div class="dec"><b>반복 지연의 원인 분석</b><p>이관 후 같은 지연이 반복돼 검색 경로와 DB 부하를 분석하고, 구조 개선안을 정리해 승인을 받았습니다.</p></div>
   </div>
 
   <div class="contrib" id="contribution">
     <div>
       <p class="block-title">My Contribution</p>
       <ul>
-        <li><b>DB 서버 전환</b> — 착수 시점 담당 영역</li>
-        <li><b>프로젝트 전체 인수</b> — 선임 퇴사 후 웹 · 앱 서버 전환과 업체 조사까지</li>
+        <li><b>DB 전환</b> — 전환 계획 작성 및 이관 전후 객체 검증</li>
+        <li><b>프로젝트 인수</b> — 2024년 11월부터 CSP·외주사와 인프라 이관 및 서비스 전환 조율</li>
         <li><b>사전 전환</b> — 파일 I/O 경로 Blob 전환, 인쇄 · 이미지 리소스 경로 전수 점검</li>
         <li><b>런북</b> — 시간대별 작업 · 담당 · 대상 서버 작성, DNS 전환 · 파일 동기화 등 직접 실행</li>
         <li><b>검증</b> — 7개 DB 객체 전수 대조, 불일치 개별 추적</li>
@@ -135,7 +135,7 @@
       <div class="n"><b>1,400+</b><span>DB 객체 전수 대조 · 프로시저 1,402</span></div>
       <span class="grp">이어진 작업</span>
       <div class="n"><b>95건</b><span>Blob 전환 본인 커밋 · 8개 서비스</span></div>
-      <div class="n"><b>3~4s → 1.24s</b><span>이관 후 Redis 도입 · OpenAPI 응답</span></div>
+      <div class="n"><b>Redis</b><span>약봉투 API 캐시 적용 · 2025년 11월</span></div>
     </div>
   </div>
   <div class="related" id="related">

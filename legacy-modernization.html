@@ -34,17 +34,17 @@
   <div class="case-head">
     <span class="no">CASE 01</span>
     <h1 class="case-title" id="c1">20년 레거시 서비스 전면 리뉴얼</h1>
-    <div class="case-meta"><span><b>기간</b> 2026.02 – 2026.12 · 09.14 릴리스</span><span><b>역할</b> PM · 백엔드 개발</span><span><b>팀</b> 5명 크로스펑셔널</span></div>
+    <div class="case-meta"><span><b>기간</b> 2026.02 – 2026.12 · 09.14 릴리스</span><span><b>역할</b> PM · 백엔드 개발</span><span><b>팀</b> 5명</span></div>
     <div class="chips"><span>Python · FastAPI (asyncpg)</span><span>Vue 3</span><span>PostgreSQL 16</span><span>AWS</span><span>GitHub Actions</span><span>CloudFormation</span></div>
   </div>
-  <nav class="subnav" aria-label="이 페이지"><a href="#problem">Problem</a><a href="#journey">Journey</a><a href="#before-after">Before / After</a><a href="#architecture">Architecture</a><a href="#decisions">PM × Engineering</a><a href="#contribution">Contribution</a><a href="#related">Related</a></nav>
+  <nav class="subnav" aria-label="이 페이지"><a href="#problem">Problem</a><a href="#journey">Journey</a><a href="#before-after">Before / After</a><a href="#architecture">Architecture</a><a href="#decisions">PM × Engineering</a><a href="#rds-incident">RDS 장애 대응</a><a href="#contribution">Contribution</a><a href="#related">Related</a></nav>
 
   <section class="case-brief" aria-label="핵심 성과">
     <h2>핵심 성과</h2>
     <ul>
-      <li><b>직접 구현</b><span>리뉴얼 커밋 1,129건 중 681건 작성</span></li>
+      <li><b>백엔드</b><span>FastAPI 재구축 · SQL Server에서 PostgreSQL로 데이터 이관 및 동기화</span></li>
       <li><b>협업</b><span>미결 의사결정 12건 관리, 범위 3건 조정</span></li>
-      <li><b>릴리즈</b><span>검증 일정 2주 조정 승인 후 2026.09.14 정식 오픈</span></li>
+      <li><b>출시</b><span>9월 14일 신규 서비스 출시 · 12월 1일 레거시 접속 및 결제 차단</span></li>
     </ul>
   </section>
 
@@ -63,7 +63,7 @@
     <li>신규 서비스 병행 구축</li>
     <li>데이터 정합성 검증</li>
     <li>통합 · E2E · 보안 검증</li>
-    <li>롤백 가능한 릴리즈</li>
+    <li>롤백 가능한 릴리스</li>
     <li class="end">09.14 릴리스 · 12.01 레거시 접속·결제 차단</li>
   </ol>
 
@@ -86,7 +86,7 @@
         <li>PostgreSQL 16 <small>마이그레이션 86차</small></li>
         <li>AWS <small>API = EC2 ASG · 배치 = Lambda</small></li>
         <li>pytest · Playwright E2E · AI 품질 평가</li>
-        <li>불변 릴리즈 + 라우팅 스왑 롤백</li>
+        <li>불변 릴리스 + 라우팅 스왑 롤백</li>
       </ul>
     </div>
   </div>
@@ -127,34 +127,44 @@
     <div class="pe-cols" aria-hidden="true"><span>PM 판단</span><span></span><span>그 판단을 가능하게 한 엔지니어링</span></div>
     <div class="pe-row"><div class="pe-pm"><b>범위 축소 3건</b><span>감사 트리거 513건 미포팅 · 인증 예외 → 계정 일괄 생성 · PG 전환 분리</span></div><i aria-hidden="true">←</i><div class="pe-eng"><b>T-SQL 전수 센서스</b><span>동적 SQL 593 · 커서 113 · NOLOCK 5,090 · 감사 트리거 513 → 군집별 판정</span></div></div>
     <div class="pe-row"><div class="pe-pm"><b>병행 운영 후 전환</b><span>레거시를 끄지 않고 옆에서 구축 · 검증</span></div><i aria-hidden="true">←</i><div class="pe-eng"><b>자가 보정 ETL</b><span>매일 델타 동기화 + 원천 CHECKSUM 대조 · 마이그레이션 러너 86차</span></div></div>
-    <div class="pe-row"><div class="pe-pm"><b>품질 게이트를 릴리즈 조건으로</b><span>통과해야 릴리즈한다고 미리 선언</span></div><i aria-hidden="true">←</i><div class="pe-eng"><b>검증 체계</b><span>SP 재구현 96건 diff=0 · 테스트 191건 · E2E 177 · 보안 회귀 · 부하 검증 과제</span></div></div>
-    <div class="pe-row"><div class="pe-pm"><b>릴리즈 2주 연기, 최종 마일스톤 유지</b><span>숫자와 대안으로 경영진 승인</span></div><i aria-hidden="true">←</i><div class="pe-eng"><b>롤백 가능한 릴리즈</b><span>라우팅 스왑 즉시 롤백 · digest 고정 승격 · 태그 불변</span></div></div>
+    <div class="pe-row"><div class="pe-pm"><b>출시 기준 합의</b><span>중대 결함 해소 후 출시</span></div><i aria-hidden="true">←</i><div class="pe-eng"><b>검증 체계</b><span>기능별 테스트케이스 작성 · 운영 담당자 교육 · 1차 팀 E2E 195건 · 결함 재검증</span></div></div>
+    <div class="pe-row"><div class="pe-pm"><b>릴리스 2주 연기, 최종 마일스톤 유지</b><span>숫자와 대안으로 경영진 승인</span></div><i aria-hidden="true">←</i><div class="pe-eng"><b>롤백 가능한 릴리스</b><span>라우팅 스왑 즉시 롤백 · digest 고정 승격 · 태그 불변</span></div></div>
     <div class="pe-row"><div class="pe-pm"><b>미결 의사결정 12건 · 기술 의사결정 정본</b><span>결정권자 · 기한 · 미결 시 영향</span></div><i aria-hidden="true">←</i><div class="pe-eng"><b>실측 기반 아키텍처</b><span>로그 실측 비용 비교로 EC2 ASG / Lambda 분리 · 단일 PG + JSONB 승격 규칙</span></div></div>
   </div>
+
+  <section id="rds-incident" aria-labelledby="rds-title" style="scroll-margin-top:5rem">
+    <h2 class="block-title" id="rds-title">12월 1일 · 통합검색 요청 증가로 인한 RDS 장애 대응</h2>
+    <div class="decisions">
+      <div class="dec"><b>10:08 · CPU 포화</b><p>레거시 접속과 결제를 차단한 뒤 신규 서비스에 검색 요청이 몰렸습니다. RDS Performance Insights에서 부하가 가장 큰 SQL을 확인하니 통합검색 결과 건수를 세는 COUNT 쿼리였습니다. 장애 당시 호출당 약 12초가 걸렸습니다.</p></div>
+      <div class="dec"><b>10:46 · 서비스 안정화</b><p>먼저 DB 인스턴스를 증설해 부하를 낮췄습니다. 장애 발생부터 안정화까지 38분이 걸렸습니다.</p></div>
+      <div class="dec"><b>11:24 · 쿼리와 캐시 개선 배포</b><p>회원별로 캐시 키가 달라 같은 검색의 건수를 반복 계산하고 있었습니다. 회원과 무관한 건수만 캐시를 공유하고 동시에 들어온 같은 요청을 묶었습니다. 여러 테이블에 걸친 OR 조건도 수정해 배포한 뒤 운영 지표를 확인했습니다.</p></div>
+      <div class="dec"><b>다음 전환에서 확인할 점</b><p>병행 운영 때보다 검색 요청이 얼마나 늘어날지 충분히 검증하지 못했습니다. 전환 후 예상 트래픽을 반영한 부하 테스트와 배포 시 DB 사양이 이전 값으로 되돌아가는지 확인하는 절차를 재발 방지 항목으로 정리했습니다.</p></div>
+    </div>
+  </section>
 
   <div id="contribution" class="contrib big">
     <p class="block-title">My Contribution</p>
     <div class="roles">
-      <div class="role"><b>PM</b><span>WBS · 미결 의사결정 · 릴리즈 거버넌스 · 테스트 체계 설계</span></div>
+      <div class="role"><b>PM</b><span>WBS · 미결 의사결정 · 출시 조건 합의 · 테스트 체계 설계</span></div>
       <div class="role"><b>기술 조율</b><span>아키텍처 · 컴퓨트 분리 · 롤백 구조 · 기술 의사결정 기록</span></div>
       <div class="role"><b>Hands-on Backend</b><span>FastAPI 모듈 · MSSQL → PostgreSQL · ETL · CI/CD · 보안</span></div>
     </div>
     <div class="nums four">
-      <span class="grp">직접 구현 · Git 실측 (커밋 · 줄 수는 오픈 시점 main)</span>
-      <div class="n"><b>681 / 1,129</b><span>커밋 60% · 기여자 8명 중 1위</span></div>
-      <div class="n"><b>+145,552</b><span>줄 추가</span></div>
+      <span class="grp">리뉴얼 개발 기록 · 출시 시점 main 기준</span>
+      <div class="n"><b>681 / 1,129</b><span>본인 커밋 / 전체 커밋 · 병합 및 봇 제외</span></div>
+      <div class="n"><b>5명</b><span>리뉴얼 팀 · PM 및 백엔드 개발 병행</span></div>
       <div class="n"><b>316</b><span>GitHub PR 작성 · 309건 머지</span></div>
       <div class="n"><b>86차</b><span>자체 마이그레이션 러너 누적 적용</span></div>
       <span class="grp">검증</span>
       <div class="n"><b>96건 diff=0</b><span>레거시 SP 재구현 동치성</span></div>
-      <div class="n"><b>191건</b><span>테스트케이스 · 직접 설계</span></div>
-      <div class="n"><b>177</b><span>E2E 케이스 · 프로젝트 전체</span></div>
+      <div class="n"><b>195건</b><span>팀 1차 E2E 테스트케이스</span></div>
+      <div class="n"><b>5명</b><span>1차 E2E 테스터 · 실행 절차 및 판정 기준 교육</span></div>
       <div class="n"><b>165</b><span>pytest 파일 · 프로젝트 전체</span></div>
     </div>
   </div>
   <div class="related" id="related">
     <p class="block-title">관련 경험</p>
-    <ul><li><a href="experience.html#exp-census">레거시 전수 센서스와 자가 보정 ETL</a></li><li><a href="experience.html#exp-pipeline">불변 릴리즈 파이프라인</a></li><li><a href="experience.html#exp-release">릴리즈 2주 연기를 숫자와 대안으로</a></li><li><a href="experience.html#exp-decisions">미결 의사결정 트랙</a></li><li><a href="experience.html#exp-testing">비개발 직군 테스트 참여 구조</a></li><li><a href="experience.html#exp-agent">Claude Code 구현 + 직접 검증</a></li></ul>
+    <ul><li><a href="experience.html#exp-census">레거시 전수 센서스와 자가 보정 ETL</a></li><li><a href="experience.html#exp-pipeline">불변 릴리스 파이프라인</a></li><li><a href="experience.html#exp-release">릴리스 2주 연기를 숫자와 대안으로</a></li><li><a href="experience.html#exp-decisions">미결 의사결정 트랙</a></li><li><a href="experience.html#exp-testing">비개발 직군 테스트 참여 구조</a></li><li><a href="experience.html#exp-agent">Claude Code 구현 + 직접 검증</a></li></ul>
   </div>
 </section>
 

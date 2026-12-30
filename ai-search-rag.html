@@ -34,7 +34,7 @@
   <div class="case-head">
     <span class="no">CASE 02</span>
     <h1 class="case-title" id="c2">Hybrid Search + RAG · AI 품질 평가 체계</h1>
-    <div class="case-meta"><span><b>기간</b> 2025.12 – 운영 중</span><span><b>역할</b> 검색 응답·평가 기능 개발 · 전환 방향 조율</span></div>
+    <div class="case-meta"><span><b>기간</b> 2025.12 – 운영 중</span><span><b>역할</b> 검색 응답·평가 기능 개발 · 인덱스 전환 방향 결정</span></div>
     <div class="chips"><span>pgvector · HNSW</span><span>pg_trgm</span><span>Azure OpenAI</span><span>Gemini</span><span>AWS Bedrock</span><span>Function Calling</span><span>LLM-as-Judge</span></div>
   </div>
   <nav class="subnav" aria-label="이 페이지"><a href="#problem">Problem</a><a href="#before-after">Before / After</a><a href="#architecture">Architecture</a><a href="#evaluation">Evaluation</a><a href="#decisions">Trade-off</a><a href="#contribution">Contribution · Metrics</a><a href="#related">Related</a></nav>
@@ -98,7 +98,7 @@
     </div>
     <p class="block-title" id="evaluation" style="margin-top:26px">평가 루프 · 매 변경마다 CI에서</p>
     <ol class="steps">
-      <li><b>검수 후보</b><span>1,352건 · 별도 평가 질의 100종</span></li>
+      <li><b>검수 후보</b><span>1,352건 · 검색 평가 질의는 수기 100종 및 DB 파생 60종</span></li>
       <li><b>5축 루브릭</b><span>사람 검수 콘솔</span></li>
       <li><b>LLM-judge</b><span>사실 정확성 강제</span></li>
       <li><b>교차검증</b><span>Gemini · Claude · GPT</span></li>
@@ -121,10 +121,10 @@
       <p class="block-title">My Contribution</p>
       <ul>
         <li><b>Hybrid Search</b> — 4소스 랭킹, 질의 유형별 가중치, 지목 제품 고정·단위 정규화·금기 필터</li>
-        <li><b>Vector DB</b> — 검색 정확도 개선을 위한 IVFFlat → HNSW 전환 방향 수립, 팀원 구현 조율</li>
+        <li><b>Vector DB</b> — 검색 품질 개선을 위해 벡터 인덱스를 IVFFlat에서 HNSW로 전환하는 방향을 결정</li>
         <li><b>RAG · Agentic RAG</b> — 도구 7종, 최대 6턴, 실패 시 기본 검색으로 폴백</li>
         <li><b>안전장치</b> — Hallucination Guard, 결정적 금기 규칙</li>
-        <li><b>평가 체계</b> — 골든셋 생성기, LLM-judge, CI 워크플로우</li>
+        <li><b>평가 체계</b> — 검수 후보 생성기, LLM-as-Judge, GitHub Actions 주간 회귀 평가</li>
         <li><b>응답 흐름</b> — 검색과 답변 생성 분리, SSE 스트리밍 적용</li>
         <li><b>응답 운영</b> — 캐시와 모델 폴백 흐름 구성</li>
       </ul>
@@ -133,11 +133,11 @@
       <span class="grp">무엇을 해결했나</span>
       <div class="n"><b>지목 제품 · 용량</b><span>검색 누락 오류 수정<br><i>제품 고정 · 단위 정규화 · 금기 필터</i></span></div>
       <div class="n"><b>SSE</b><span>검색과 답변 표시 분리<br><i>검색 결과 먼저 표시</i></span></div>
-      <div class="n"><b>검색 품질</b><span>HNSW 전환 방향 수립 · 팀원 구현</span></div>
+      <div class="n"><b>검색 품질</b><span>IVFFlat → HNSW 전환 방향 결정</span></div>
 
       <span class="grp">품질을 유지하는 장치</span>
       <div class="n"><b>1,352건</b><span>골든 후보 · 검수 콘솔</span></div>
-      <div class="n"><b>100종</b><span>할루시네이션 골든셋 · 기대사실 재현율</span></div>
+      <div class="n"><b>100종</b><span>수기 평가 질의 · 기대 사실 재현율</span></div>
       <div class="n" style="grid-column:1/-1"><b>7종 · 6턴</b><span>Agentic RAG 도구 수 · 턴 상한 · 결과 길이 제한으로 토큰 폭증 방지</span></div>
     </div>
   </div>
