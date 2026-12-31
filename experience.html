@@ -33,7 +33,7 @@
 <section class="wrap" id="experience">
   <div class="section-head">
     <h1 class="page-title">전체 경험</h1>
-    <p>22건 · 분야별로 살펴보기</p>
+    <p>24건 · 분야별로 살펴보기</p>
   </div>
 
   <div class="notice" role="note">
@@ -51,6 +51,29 @@
   </div>
 
   <div class="grid" id="cards" data-initial="all">
+
+    <article class="card" id="exp-autoprint" data-tags="backend ops">
+      <div class="tags"><span class="tag">Backend · Data</span><span class="tag">고객 환경</span><span class="when">2026.10 – 12</span></div>
+      <h3>병원 복약안내문 자동인쇄 프로그램 신규 개발</h3>
+      <p class="hook">설치 후 기관번호와 프린터를 따로 설정하던 과정을 줄이고, 기존 EMR 연동 주소와 호출 규격을 유지하는 인쇄 앱을 설계·개발했습니다.</p>
+      <div class="metric"><span class="big">기존 연동 규격 유지</span><span class="cap">신규 프로그램 개발 · 고객 환경 검증 및 파일럿 계획</span></div>
+      <details><summary>자세히</summary><div class="body"><dl>
+        <dt>문제와 설계</dt><dd>고객 PC의 설치와 설정 절차를 단순화하고, EMR 업체가 기존 연동을 수정하지 않고 전환할 수 있도록 호환성을 확보했습니다.</dd>
+        <dt>검증</dt><dd>운영 로그를 토대로 EMR 호출을 재현하는 시뮬레이션 도구를 만들고 브라우저별 인쇄 판정을 통합했습니다. 1회용 토큰으로 환자정보가 호출 주소에 직접 드러나지 않도록 설계했습니다.</dd>
+        <dt>진행 상태</dt><dd>고객 환경의 차이를 고려해 파일럿 대상을 선정하고 순차 배포를 계획했습니다. 운영 전환은 2027년 계획입니다.</dd>
+      </dl></div></details>
+    </article>
+
+    <article class="card" id="exp-daily-metrics" data-tags="backend ops pm">
+      <div class="tags"><span class="tag">Backend · Data</span><span class="tag">서비스 운영</span><span class="when">2026.09 –</span></div>
+      <h3>가입·결제·문의 지표 일일 리포트 자동화</h3>
+      <p class="hook">서비스 이용 추이를 팀이 함께 확인할 수 있도록 가입·결제·기관 도입 문의와 시스템 점검 결과를 매일 Slack으로 공유했습니다.</p>
+      <div class="metric"><span class="big">78일분</span><span class="cap">2026.10.06–12.22 대상 운영 리포트 집계</span></div>
+      <details><summary>자세히</summary><div class="body"><dl>
+        <dt>설계·구현</dt><dd>활성 사용자와 순방문자, 가입·순수 신규 가입, AI 검색, 결제 건수·금액과 기관 도입 문의를 한 리포트에 모았습니다. 리포트 항목 설계와 최초 연동을 맡았고 일부 데이터 갱신 항목은 팀원이 변경했습니다.</dd>
+        <dt>활용</dt><dd>전환 이후에도 가입과 서비스 이용, 결제 및 시스템 상태를 지속적으로 살펴볼 수 있도록 했습니다. 지표는 서비스 전체의 결과입니다.</dd>
+      </dl></div></details>
+    </article>
 
     <article class="card" id="exp-rds" data-tags="backend infra ops">
       <div class="tags"><a class="case-link" href="legacy-modernization.html#rds-incident">CASE 01 →</a><span class="tag">Backend · Data</span><span class="tag">장애 대응</span><span class="when">2026.12</span></div>
